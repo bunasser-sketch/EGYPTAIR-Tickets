@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>خدمات الأمتعة - مصر للطيران</title>
+    <link rel="stylesheet" href="EGYPTAIR.css">
+    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+<body>
+
+    <div class="logo-container">
+        <img src="egyptair-logo-png_seeklogo-46182.png" alt="EgyptAir Logo">
+    </div>
+
+    <div class="main-container">
+        <div class="header-box">
+            <h1>حاسبة تكلفة الأمتعة الإضافية</h1>
+            <p class="subtitle">تحالف ستار - Star Alliance Member</p>
+        </div>
+        
+        <form id="baggageForm">
+            <div class="form-grid">
+                <div class="form-group">
+                       <label>الإسم الأول</label>
+                       <input type="text" id="firstName" placeholder="مثال: Ahmed" oninput="validateNameInput(this)">
+                         </div>
+                         <div class="form-group">
+                       <label>اسم العائلة</label>
+                       <input type="text" id="lastName" placeholder="مثال: Nasser" oninput="validateNameInput(this)">
+                         </div>
+            </div>
+
+            <div class="form-group">
+                <label>اختر نوع التذكرة + العضوية</label>
+                <select id="ticketType" onchange="updateAllowances()">
+                    <option value="" disabled selected>-- اختر الدرجة --</option>
+                    <option value="1">Business Class (1 bag, 32 kg)</option>
+                    <option value="2">Economy Class (1 bag, 23 kg)</option>
+                    <option value="3">Business, Star Mempership (2 bags, 32 kg)</option>
+                    <option value="4">Economy, Star Mempership (2 bags, 23 kg)</option>
+                    <option value="5">Business, Normal Mempership (2 bags, 32 kg)</option>
+                </select>
+                <div id="allowanceInfo" class="info-tag"></div>
+            </div>
+
+            <div class="form-group">
+                <label>أدخل عدد الحقائب</label>
+                <input type="number" id="numBags" min="0" max="10" placeholder="0" oninput="generateWeightInputs()">
+            </div>
+
+            <div id="weightsContainer" class="weights-box"></div>
+
+            <button type="button" id="calcBtn" class="btn btn-main" onclick="calculateTicket()">
+                حساب التكلفة و إصدار التذكرة
+            </button>
+        </form>
+
+        <div id="ticketSection" class="ticket-wrapper hidden">
+            <div class="boarding-pass" id="ticketContent">
+                <div class="pass-header">
+                    <div class="pass-logo">EGYPTAIR</div>
+                    <div class="pass-title">BAGGAGE RECEIPT</div>
+                </div>
+                <div class="pass-body">
+                    <div class="pass-row">
+                        <div class="pass-item">
+                            <span class="label">PASSENGER / المسافر</span>
+                            <span class="value" id="tName">-</span>
+                        </div>
+                        <div class="pass-item">
+                            <span class="label">CLASS / الدرجة</span>
+                            <span class="value" id="tClass">-</span>
+                        </div>
+                    </div>
+                    <div class="pass-row">
+                        <div class="pass-item">
+                            <span class="label">BAGS / الحقائب</span>
+                            <span class="value" id="tBags">-</span>
+                        </div>
+                        <div class="pass-item">
+                            <span class="label">WEIGHT / الوزن</span>
+                            <span class="value" id="tWeight">-</span>
+                        </div>
+                    </div>
+                    
+                    <div class="divider"></div>
+                    
+                    <div class="breakdown">
+                        <div class="breakdown-row">
+                            <span> Extra Bags Fees / رسوم الحقائب الإضافية</span>
+                            <span id="tExtraBagsCost" class="cost-val">0 EGP</span>
+                        </div>
+                        <div class="breakdown-row">
+                            <span>Overweight Fees / رسوم الوزن الزائد</span>
+                            <span id="tExtraWeightCost" class="cost-val">0 EGP</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="pass-footer">
+                    <div class="total-label">Total / المبلغ الإجمالي</div>
+                    <div class="total-amount" id="tTotal">0 EGP</div>
+                </div>
+            </div>
+
+            <div class="action-buttons">
+                <button type="button" class="btn btn-secondary" onclick="recalculate()">
+                    تعديل البيانات ✏️
+                </button>
+                <button type="button" class="btn btn-secondary" onclick="resetSystem()">
+                    مسافر جديد 👤
+                </button>
+            </div>
+            
+            <button type="button" class="btn btn-pdf" onclick="downloadPDF()">
+                طباعة التذكرة (PDF) 📥
+            </button>
+        </div>
+    </div>
+
+    <script src="EGYPTAIR.js"></script>
+</body>
+</html>
